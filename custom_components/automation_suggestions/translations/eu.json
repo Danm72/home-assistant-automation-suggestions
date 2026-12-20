@@ -1,0 +1,123 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Automation Suggestions",
+        "description": "Integrazio honek eskuz egiten dituzun ekintzak (argiak, etengailuak, etab.) behatzen ditu, eta ereduetan oinarritutako automatizazioak iradokitzen ditu.\n\n**Konfiguratu ondoren:**\n1. Joan Garatzaile-tresnak → Zerbitzuak → `automation_suggestions.analyze_now` atalera lehen azterketa abiarazteko\n2. Ikusi emaitzak **Iradokizun nagusiak** sentsorearen atributuetan\n3. Jakinarazpenak jasoko dituzu konfiantza-maila handiko iradokizunetarako (80%+)\n\n**Aholkua:** Itxaron 1-2 aste emaitza hobeak lortzeko - zenbat eta historia luzeagoa izan, orduan eta hobeak izango dira ereduak.",
+        "data": {
+          "analysis_interval": "Analisi-tartea (egunak)",
+          "lookback_days": "Aztertu beharreko historia-egunak",
+          "min_occurrences": "Eredu baterako gutxieneko agerraldiak",
+          "consistency_threshold": "Erregulartasun-atalasea (0-1)",
+          "user_filter_mode": "Iragazi erabiltzaileak",
+          "filtered_users": "Iragazi beharreko erabiltzaileen IDak",
+          "domain_filter_mode": "Iragazi domeinuak",
+          "filtered_domains": "Iragazi beharreko domeinuak",
+          "stale_threshold_days": "Automatizazio zaharkituaren atalasea (egunak)",
+          "ignore_automation_patterns": "Baztertu beharreko automatizazio-ereduak (komaz bereizita)"
+        },
+        "data_description": {
+          "analysis_interval": "Jarduera-erregistroan ereduak zer maiztasunekin bilatu. Balio txikiagoekin ereduak azkarrago aurkitzen dira, baina baliabide gehiago erabiltzen dira.",
+          "lookback_days": "Historiako zenbat egun aztertu. Egun gehiago = ereduak hobeto detektatzea, baina analisi motelagoa.",
+          "min_occurrences": "Ekintza bat automatizazio gisa iradoki aurretik zenbat aldiz errepikatu behar duzun. Balio txikiagoekin automatizazio gehiago iradokitzen dira.",
+          "consistency_threshold": "Ordutegiak zenbateraino izan behar duen erregularra (0.7 = 70%). Balio handiagoekin, oso ordutegi erregularretan egiten dituzun ekintzak soilik iradokitzen dira.",
+          "user_filter_mode": "Aukeratu erabiltzaileak nola iragazi: 'none' aukerak erabiltzaile guztiak aztertzen ditu, 'exclude' aukerak hautatutakoak baztertzen ditu eta 'include' aukerak hautatutakoak soilik aztertzen ditu.",
+          "filtered_users": "Iragazi beharreko erabiltzaileen IDen (UUIDen) zerrenda, komaz bereizita. Utzi hutsik iragazki-modua 'none' bada.",
+          "domain_filter_mode": "Aukeratu integrazio-domeinuak nola iragazi: 'none' aukerak guztiak aztertzen ditu, 'exclude' aukerak hautatutakoak baztertzen ditu eta 'include' aukerak hautatutakoak soilik aztertzen ditu.",
+          "filtered_domains": "Iragazi beharreko domeinuen zerrenda, komaz bereizita (adib., nodered, appdaemon, pyscript). Utzi hutsik iragazki-modua 'none' bada."
+        }
+      }
+    },
+    "error": {
+      "already_configured": "Integrazioa dagoeneko konfiguratuta dago"
+    },
+    "abort": {
+      "already_configured": "Integrazioa dagoeneko konfiguratuta dago"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Automation Suggestions-en aukerak",
+        "description": "**Ikusi iradokizunak:** Begiratu Iradokizun nagusiak sentsorearen atributuak edo deitu `automation_suggestions.analyze_now` ekintzari Garatzaile-tresnak → Zerbitzuak atalean.\n\nDoitu ezarpen hauek ereduen detekzioa egokitzeko:",
+        "data": {
+          "analysis_interval": "Analisi-tartea (egunak)",
+          "lookback_days": "Aztertu beharreko historia-egunak",
+          "min_occurrences": "Eredu baterako gutxieneko agerraldiak",
+          "consistency_threshold": "Erregulartasun-atalasea (0-1)",
+          "user_filter_mode": "Iragazi erabiltzaileak",
+          "filtered_users": "Iragazi beharreko erabiltzaileen IDak",
+          "domain_filter_mode": "Iragazi domeinuak",
+          "filtered_domains": "Iragazi beharreko domeinuak",
+          "stale_threshold_days": "Automatizazio zaharkituaren atalasea (egunak)",
+          "ignore_automation_patterns": "Baztertu beharreko automatizazio-ereduak (komaz bereizita)"
+        },
+        "data_description": {
+          "analysis_interval": "Jarduera-erregistroan ereduak zer maiztasunekin bilatu. Balio txikiagoekin ereduak azkarrago aurkitzen dira, baina baliabide gehiago erabiltzen dira.",
+          "lookback_days": "Historiako zenbat egun aztertu. Egun gehiago = ereduak hobeto detektatzea, baina analisi motelagoa.",
+          "min_occurrences": "Ekintza bat automatizazio gisa iradoki aurretik zenbat aldiz errepikatu behar duzun. Balio txikiagoekin automatizazio gehiago iradokitzen dira.",
+          "consistency_threshold": "Ordutegiak zenbateraino izan behar duen erregularra (0.7 = 70%). Balio handiagoekin, oso ordutegi erregularretan egiten dituzun ekintzak soilik iradokitzen dira.",
+          "user_filter_mode": "Aukeratu erabiltzaileak nola iragazi: 'none' aukerak erabiltzaile guztiak aztertzen ditu, 'exclude' aukerak hautatutakoak baztertzen ditu eta 'include' aukerak hautatutakoak soilik aztertzen ditu.",
+          "filtered_users": "Iragazi beharreko erabiltzaileen IDen (UUIDen) zerrenda, komaz bereizita. Utzi hutsik iragazki-modua 'none' bada.",
+          "domain_filter_mode": "Aukeratu integrazio-domeinuak nola iragazi: 'none' aukerak guztiak aztertzen ditu, 'exclude' aukerak hautatutakoak baztertzen ditu eta 'include' aukerak hautatutakoak soilik aztertzen ditu.",
+          "filtered_domains": "Iragazi beharreko domeinuen zerrenda, komaz bereizita (adib., nodered, appdaemon, pyscript). Utzi hutsik iragazki-modua 'none' bada."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "count": {
+        "name": "Kopurua",
+        "state_attributes": {
+          "suggestions": {
+            "name": "Iradokizunak"
+          }
+        }
+      },
+      "top": {
+        "name": "Iradokizun nagusiak",
+        "state_attributes": {
+          "suggestions": {
+            "name": "Iradokizunen xehetasunak"
+          }
+        }
+      },
+      "last_analysis": {
+        "name": "Azken analisia",
+        "state_attributes": {
+          "status": {
+            "name": "Analisiaren egoera"
+          },
+          "suggestion_count": {
+            "name": "Aurkitutako iradokizunak"
+          }
+        }
+      },
+      "stale_count": {
+        "name": "Automatizazio zaharkituen kopurua"
+      }
+    },
+    "binary_sensor": {
+      "available": {
+        "name": "Erabilgarri"
+      }
+    }
+  },
+  "services": {
+    "analyze_now": {
+      "name": "Aztertu orain",
+      "description": "Aztertu berehala jarduera-erregistroaren historia ereduen bila, programatutako analisiaren zain egon beharrean. Erabili ezarpenak aldatu ondoren edo iradokizun berriak lortzeko."
+    },
+    "dismiss": {
+      "name": "Baztertu iradokizuna",
+      "description": "Ezkutatu behin betiko nahi ez duzun iradokizun bat. Iradokizuna ez da berriro agertuko, etorkizuneko analisietan ere. Iradokizunen IDak Iradokizun nagusiak sentsorearen atributuetan aurkituko dituzu.",
+      "fields": {
+        "suggestion_id": {
+          "name": "Iradokizunaren IDa",
+          "description": "Baztertu beharreko iradokizunaren ID bakarra (adib., 'light_kitchen_turn_on_07_00'). Iradokizun nagusiak sentsorearen atributuetan aurkituko duzu."
+        }
+      }
+    }
+  }
+}
