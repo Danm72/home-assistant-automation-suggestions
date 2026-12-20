@@ -1,0 +1,123 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Automation Suggestions",
+        "description": "Esta integración observa tus acciones manuales (luces, interruptores, etc.) y sugiere automatizaciones basadas en patrones.\n\n**Después de configurar la integración:**\n1. Ve a Herramientas para desarrolladores → Servicios → `automation_suggestions.analyze_now` para ejecutar el primer análisis\n2. Consulta los resultados en los atributos del sensor **Sugerencias principales**\n3. Recibirás notificaciones de las sugerencias con un nivel de confianza alto (80%+)\n\n**Consejo:** Espera 1-2 semanas para obtener mejores resultados - cuanto más historial haya, mejores serán los patrones.",
+        "data": {
+          "analysis_interval": "Intervalo de análisis (días)",
+          "lookback_days": "Días de historial que se analizan",
+          "min_occurrences": "Repeticiones mínimas para un patrón",
+          "consistency_threshold": "Umbral de regularidad (0-1)",
+          "user_filter_mode": "Filtrar usuarios",
+          "filtered_users": "ID de los usuarios que se van a filtrar",
+          "domain_filter_mode": "Filtrar dominios",
+          "filtered_domains": "Dominios que se van a filtrar",
+          "stale_threshold_days": "Umbral de automatización obsoleta (días)",
+          "ignore_automation_patterns": "Patrones de automatizaciones que se ignoran (separados por comas)"
+        },
+        "data_description": {
+          "analysis_interval": "Con qué frecuencia se examina el registro de actividad en busca de patrones. Los valores más bajos permiten encontrarlos antes, pero consumen más recursos.",
+          "lookback_days": "Cuántos días de historial se analizan. Más días = mejor detección de patrones, pero un análisis más lento.",
+          "min_occurrences": "Cuántas veces debes repetir una acción antes de que se sugiera como automatización. Los valores más bajos generan más sugerencias.",
+          "consistency_threshold": "Hasta qué punto deben ser regulares los horarios (0.7 = 70%). Con valores más altos solo se sugieren las acciones que realizas a horas muy regulares.",
+          "user_filter_mode": "Elige cómo filtrar los usuarios: 'none' analiza todos los usuarios, 'exclude' omite los seleccionados e 'include' solo analiza los seleccionados.",
+          "filtered_users": "Lista de ID de usuario (UUID) que se deben filtrar, separados por comas. Déjala vacía si el modo de filtrado es 'none'.",
+          "domain_filter_mode": "Elige cómo filtrar los dominios de integración: 'none' analiza todos, 'exclude' omite los seleccionados e 'include' solo analiza los seleccionados.",
+          "filtered_domains": "Lista de dominios que se deben filtrar, separados por comas (p. ej., nodered, appdaemon, pyscript). Déjala vacía si el modo de filtrado es 'none'."
+        }
+      }
+    },
+    "error": {
+      "already_configured": "La integración ya está configurada"
+    },
+    "abort": {
+      "already_configured": "La integración ya está configurada"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de Automation Suggestions",
+        "description": "**Consulta tus sugerencias:** Revisa los atributos del sensor Sugerencias principales o llama a `automation_suggestions.analyze_now` en Herramientas para desarrolladores → Servicios.\n\nAjusta estos parámetros para afinar la detección de patrones:",
+        "data": {
+          "analysis_interval": "Intervalo de análisis (días)",
+          "lookback_days": "Días de historial que se analizan",
+          "min_occurrences": "Repeticiones mínimas para un patrón",
+          "consistency_threshold": "Umbral de regularidad (0-1)",
+          "user_filter_mode": "Filtrar usuarios",
+          "filtered_users": "ID de los usuarios que se van a filtrar",
+          "domain_filter_mode": "Filtrar dominios",
+          "filtered_domains": "Dominios que se van a filtrar",
+          "stale_threshold_days": "Umbral de automatización obsoleta (días)",
+          "ignore_automation_patterns": "Patrones de automatizaciones que se ignoran (separados por comas)"
+        },
+        "data_description": {
+          "analysis_interval": "Con qué frecuencia se examina el registro de actividad en busca de patrones. Los valores más bajos permiten encontrarlos antes, pero consumen más recursos.",
+          "lookback_days": "Cuántos días de historial se analizan. Más días = mejor detección de patrones, pero un análisis más lento.",
+          "min_occurrences": "Cuántas veces debes repetir una acción antes de que se sugiera como automatización. Los valores más bajos generan más sugerencias.",
+          "consistency_threshold": "Hasta qué punto deben ser regulares los horarios (0.7 = 70%). Con valores más altos solo se sugieren las acciones que realizas a horas muy regulares.",
+          "user_filter_mode": "Elige cómo filtrar los usuarios: 'none' analiza todos los usuarios, 'exclude' omite los seleccionados e 'include' solo analiza los seleccionados.",
+          "filtered_users": "Lista de ID de usuario (UUID) que se deben filtrar, separados por comas. Déjala vacía si el modo de filtrado es 'none'.",
+          "domain_filter_mode": "Elige cómo filtrar los dominios de integración: 'none' analiza todos, 'exclude' omite los seleccionados e 'include' solo analiza los seleccionados.",
+          "filtered_domains": "Lista de dominios que se deben filtrar, separados por comas (p. ej., nodered, appdaemon, pyscript). Déjala vacía si el modo de filtrado es 'none'."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "count": {
+        "name": "Recuento",
+        "state_attributes": {
+          "suggestions": {
+            "name": "Sugerencias"
+          }
+        }
+      },
+      "top": {
+        "name": "Sugerencias principales",
+        "state_attributes": {
+          "suggestions": {
+            "name": "Detalles de las sugerencias"
+          }
+        }
+      },
+      "last_analysis": {
+        "name": "Último análisis",
+        "state_attributes": {
+          "status": {
+            "name": "Estado del análisis"
+          },
+          "suggestion_count": {
+            "name": "Sugerencias encontradas"
+          }
+        }
+      },
+      "stale_count": {
+        "name": "Número de automatizaciones obsoletas"
+      }
+    },
+    "binary_sensor": {
+      "available": {
+        "name": "Disponible"
+      }
+    }
+  },
+  "services": {
+    "analyze_now": {
+      "name": "Analizar ahora",
+      "description": "Examina inmediatamente el historial del registro de actividad en busca de patrones, sin esperar al análisis programado. Úsalo después de cambiar los ajustes o para obtener nuevas sugerencias."
+    },
+    "dismiss": {
+      "name": "Descartar sugerencia",
+      "description": "Oculta permanentemente una sugerencia que no quieres. No volverá a aparecer ni siquiera en análisis posteriores. Encontrarás los ID de las sugerencias en los atributos del sensor Sugerencias principales.",
+      "fields": {
+        "suggestion_id": {
+          "name": "ID de la sugerencia",
+          "description": "El ID único de la sugerencia que se va a descartar (p. ej., 'light_kitchen_turn_on_07_00'). Lo encontrarás en los atributos del sensor Sugerencias principales."
+        }
+      }
+    }
+  }
+}
